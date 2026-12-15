@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int **a, **b, **sum;
+    int r, c, i, j;
+
+    scanf("%d %d", &r, &c);
+
+    if(r <= 0 || c <= 0)
+        return 0;
+
+    a = malloc(r * sizeof(int *));
+    b = malloc(r * sizeof(int *));
+    sum = malloc(r * sizeof(int *));
+
+    if(a == NULL || b == NULL || sum == NULL)
+        return 1;
+
+    for(i = 0; i < r; i++) {
+        a[i] = malloc(c * sizeof(int));
+        b[i] = malloc(c * sizeof(int));
+        sum[i] = malloc(c * sizeof(int));
+
+        if(a[i] == NULL || b[i] == NULL || sum[i] == NULL)
+            return 1;
+    }
+
+    for(i = 0; i < r; i++)
+        for(j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    for(i = 0; i < r; i++)
+        for(j = 0; j < c; j++)
+            scanf("%d", &b[i][j]);
+
+    for(i = 0; i < r; i++) {
+        for(j = 0; j < c; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            printf("%d ", sum[i][j]);
+        }
+        printf("\n");
+    }
+
+    for(i = 0; i < r; i++) {
+        free(a[i]);
+        free(b[i]);
+        free(sum[i]);
+    }
+
+    free(a);
+    free(b);
+    free(sum);
+
+    return 0;
+}
