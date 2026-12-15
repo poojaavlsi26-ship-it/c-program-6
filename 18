@@ -1,0 +1,15 @@
+#include <stdio.h>
+
+void modify(int *p) {
+    *p = 100;
+}
+
+int main() {
+    int a = 10;
+
+    modify(&a);
+
+    printf("Modified Value = %d", a);
+
+    return 0;
+}
