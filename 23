@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main() {
+    char *str;
+    int i, v = 0, c = 0;
+
+    str = malloc(200 * sizeof(char));
+
+    if(str == NULL)
+        return 1;
+
+    fgets(str, 200, stdin);
+
+    for(i = 0; str[i] != '\0'; i++) {
+        char ch = tolower((unsigned char)str[i]);
+
+        if(ch == 'a' || ch == 'e' || ch == 'i' ||
+           ch == 'o' || ch == 'u')
+            v++;
+        else if(isalpha((unsigned char)ch))
+            c++;
+    }
+
+    printf("Vowels = %d\n", v);
+    printf("Consonants = %d", c);
+
+    free(str);
+
+    return 0;
+}
